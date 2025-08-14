@@ -1,0 +1,187 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <style>
+    #login_body {
+      padding-left: 37%;
+      padding-top: 100px;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: rgb(0, 0, 0,0.5) ;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      width: 100%;
+      animation: fadeSlideIn 0.8s ease-out forwards;
+      opacity: 0;
+      overflow: hidden;
+      position: absolute;
+      bottom: 0px;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-container {
+      width: 350px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 30px 25px;
+    }
+
+    .login-form-box {
+      position: relative;
+    }
+
+    .login-form-box h2 {
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .login-label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .login-input {
+      width: 100%;
+      height: 32px;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.3s ease;
+      color: black;
+    }
+    .login-input::placeholder{
+      color: black;
+    }
+
+    .login-input:focus {
+      border-color: orange;
+    }
+
+    .login-forgot {
+      font-size: 12px;
+      color: gray;
+      float: right;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      text-decoration: none;
+    }
+
+    .login-main-btn {
+      width: 100%;
+      padding: 12px;
+      background: orange;
+      border: none;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .login-divider {
+      text-align: center;
+      margin: 15px 0;
+      color: #888;
+    }
+
+    .login-social-buttons button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .login-google-btn {
+      background: #dd4b39;
+      color: white;
+    }
+
+    .login-facebook-btn {
+      background: #3b5998;
+      color: white;
+    }
+
+    .login-bottom-text {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .login-bottom-text a {
+      color: orange;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .login-close-btn {
+      position: absolute;
+      right: 20px;
+      top: 15px;
+      font-size: 24px;
+      color: #888;
+      cursor: pointer;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .login-close-btn:hover {
+      color: #ff5a5f;
+    }
+  </style>
+</head>
+
+<body >
+  <div id="login_body">
+    <div class="login-container">
+    <form class="login-form-box" action="/login" method="post">
+      <span class="login-close-btn" id="closebtn">&times;</span>
+      <h2>Welcome Back!</h2>
+
+      <label class="login-label">Email / Username</label>
+      <input class="login-input" type="text" placeholder="enter Username or password" name="identifier" required />
+
+      <label class="login-label">Password</label>
+      <input class="login-input" type="password" placeholder="*******" name="password" required />
+
+      <a href="#" class="login-forgot">Forgot Password?</a>
+
+      <button type="submit" class="login-main-btn">Log In</button>
+
+      <div class="login-divider">Or log in</div>
+
+      <div class="login-social-buttons">
+        <a href="/auth/google"><button type="button" class="login-google-btn">LOGIN WITH GOOGLE</button></a>
+        <a href="#"><button type="button" class="login-facebook-btn">LOGIN WITH FACEBOOK</button></a>
+      </div>
+
+      <p class="login-bottom-text">Don't have account? <a href="#">Sign Up</a></p>
+    </form>
+  </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+
+.entry-full{
+  width: 100%;
+  height: 92vh;
+  background-color: #E8E2C9;
+  padding: 1rem;
+  overflow: hidden;
+}
+.read-more-btn {
+  color: white;
+  background: #3498db;
+  padding: 6px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.btn-back {
+  display: inline-block;
+  background: black;
+  color: #fff;
+  padding: 2px 5px;
+  text-decoration: none;
+  border-radius: 5px;
+}

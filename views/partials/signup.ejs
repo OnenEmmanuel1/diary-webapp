@@ -1,0 +1,227 @@
+<!-- signup.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="signup.css" />
+  <style>
+    #signup_body {
+      display: none;
+      background-color: rgb(0, 0, 0, 0.5);
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      animation: fadeSlideIn 0.8s ease-out forwards;
+      opacity: 0;
+      overflow: hidden;
+      position: absolute;
+      bottom: 0px;
+      width: 100%;
+      height: 100vh;
+      /* translate: 20px 0px; */
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .signup-container {
+      display: flex;
+      width: 50%;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 15px 15px;
+      margin-left:350px ;
+      margin-top: 100px;
+      
+    }
+
+    #signup-first {
+      width: 50%;
+      padding: 10px;
+    }
+
+    #signup-second {
+      width: 50%;
+      padding: 10px;
+    }
+
+
+    .signup-form-box {
+      position: relative;
+    }
+
+    .signup-form-box h2 {
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .signup-label {
+      font-family: 'Segoe UI', sans-serif;
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .signup-input {
+      font-family: 'Segoe UI', sans-serif;
+      width: 97%;
+      height: 32px;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.3s ease;
+      color: black;
+    }
+    .signup-input::placeholder{
+      color: black;
+    }
+
+    .signup-input:focus {
+      border-color: orange;
+    }
+
+    .signup-main-btn {
+      width: 80%;
+      padding: 12px;
+      background: orange;
+      border: none;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      margin-left: 23px;
+    }
+
+    .signup-divider {
+      text-align: center;
+      margin: 15px 0;
+      color: #888;
+    }
+
+    .signup-social-buttons {
+      margin-top: 100px;
+      margin-left: 20px;
+    }
+
+    .signup-social-buttons button {
+      width: 90%;
+      padding: 10px;
+
+      margin-bottom: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .signup-google-btn {
+      background: #dd4b39;
+      color: white;
+    }
+
+    .signup-facebook-btn {
+      background: #3b5998;
+      color: white;
+    }
+
+    .signup-bottom-text {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .signup-bottom-text a {
+      color: orange;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .signup-close-btn {
+      position: relative;
+      left: 80%;
+      top: 25%;
+      font-size: 24px;
+      color: #888;
+      cursor: pointer;
+      font-weight: bold;
+      transition: color 0.3s;
+      
+    }
+    #signup-close-btn{
+      font-size: small;
+      width: 20%;
+      padding: 8px;
+      border-radius: 8px;
+      background-color: #ff5a5f;
+      color: #eee;
+      border: none;
+      outline: none;
+
+    }
+
+    #signup-close-btn:hover {
+      color: #ff5a5f;
+      background-color: #eee;
+    }
+  </style>
+</head>
+
+<body i>
+  <div id="signup_body">
+    <div class="signup-container">
+      <div id="signup-first">
+        <form class="signup-form-box" action="diary/signup" method="post" enctype="multipart/form-data">
+          <h2>Sign Up</h2>
+
+          <label class="signup-label">Full Name</label>
+          <input class="signup-input" type="text" placeholder="Enter Username" name="username" required >
+
+          <label class="signup-label">Email</label>
+          <input class="signup-input" type="email" required placeholder="Enter Email" name="email" >
+
+          <label class="signup-label">Password</label>
+          <input class="signup-input" type="password" required placeholder="Enter Password" name="password" >
+
+          <label class="signup-label">Upload Profile Picture</label>
+          <input class="signup-input" type="file" accept="image/*" style="padding: 3px;" name="profile">
+
+          <button type="submit" class="signup-main-btn">Sign Up</button>
+
+        </form>
+      </div>
+      <div id="signup-second">
+        
+        
+
+        <div class="signup-social-buttons">
+          <div class="signup-divider">Or Sign In</div>
+          <a href="/auth/google"><button type="button" class="signup-google-btn">LOGIN WITH GOOGLE</button></a>
+          <a href="#"><button type="button" class="signup-facebook-btn">LOGIN WITH FACEBOOK</button></a>
+        </div>
+
+        <p class="signup-bottom-text">Already have account? <a href="/login">Log In</a></p>
+        <span class="signup-close-btn" id="sclosebtn"><button id="signup-close-btn">&times;close</button></span>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

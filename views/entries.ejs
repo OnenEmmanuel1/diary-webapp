@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Your Diary Entries</title>
+  <link rel="stylesheet" href="/entries.css">
+  <link rel="stylesheet" href="/fontawesome-free-6.7.2-web/fontawesome-free-6.7.2-web/css/all.min.css" />
+</head>
+
+<body>
+  <div id="entries_heading">
+    <h1>Diary Entries</h1>
+  </div>
+  <div class="entries-main">
+
+
+    <% if (entries && entries.length > 0) { %>
+    <% entries.forEach(entry => { %>
+    <div class="entry-div">
+      <h2 class="entry-title"><%= entry.title %></h2>
+      <p class="entry-date"><%= new Date(entry.entry_date).toDateString() %></p>
+
+      <p class="entry-content">
+        <%= entry.content && entry.content.length > 50
+              ? entry.content.substring(0, 50) + '...'
+              : entry.content %>
+        <a href="/entries/<%= entry.id %>" class="read-more-btn">Read More</a>
+      </p>
+
+      <!-- Read More button -->
+
+
+      <!-- Delete Form -->
+      <form action="/delete-entry/<%= entry.id %>" method="POST" class="delete-form">
+        <button type="submit" class="delete-btn" title="Delete entry">
+          <i class="del-icon fas fa-trash-can"></i>
+        </button>
+      </form>
+    </div>
+    <% }); %>
+    <% } else { %>
+    <p>No entries yet. Write something today!</p>
+    <% } %>
+
+  </div>
+
+</body>
+
+</html>

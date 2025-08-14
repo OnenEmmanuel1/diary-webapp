@@ -1,0 +1,117 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --muted-purple: #61589C;
+  --deep-purple: #463C82;
+  --soft-cream: #eceae1;
+  --warm-beige: #C1BCA5;
+  --text-dark: #2E2E2E;
+  --border-radius: 12px;
+}
+
+.main {
+  font-family: 'Segoe UI', sans-serif;
+  /* background-color: var(--soft-cream); */
+  padding: 1rem;
+  color: var(--text-dark);
+  width: 100%;
+  height: 90vh;
+}
+
+.entry-form {
+  background-color: white;
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  height: 79vh;
+
+}
+
+.form-group {
+  display: inline-block;
+  margin-bottom: 1px;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--deep-purple);
+}
+
+#title,
+#entry-date,
+#moods {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #ccc;
+  border-radius: var(--border-radius);
+  background: #fdfdfd;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#title , #entry-date{
+  text-transform: capitalize;
+  font-weight: bold;
+}
+
+
+select {
+  text-transform: capitalize;
+  font-weight: bold;
+}
+
+textarea {
+  width: 100%;
+  height: 35vh;
+  padding: 0.75rem 1rem;
+  border: 2px solid #ccc;
+  border-radius: var(--border-radius);
+  background: #fdfdfd;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--muted-purple);
+  box-shadow: 0 0 0 4px rgba(97, 88, 156, 0.2);
+}
+
+textarea {
+  resize: vertical;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 2rem 0;
+}
+
+.savebtn {
+  background-color: var(--deep-purple);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: block;
+  margin-left: auto;
+  margin-top: 20px;
+}
+
+.savebtn:hover {
+  background-color: var(--muted-purple);
+  transform: scale(1.03);
+}

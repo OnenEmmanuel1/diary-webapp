@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title><%= entry.title %> - Diary</title>
+  <link rel="stylesheet" href="/readentry.css" />
+</head>
+<body>
+  <div class="entry-full">
+    <a href="/entries" class="btn-back">← </a>
+    <h1><%= entry.title %></h1>
+    <p><strong>Date:</strong> <%= new Date(entry.entry_date).toDateString() %></p>
+    <p><%= entry.content %></p>
+  </div>
+</body>
+</html>
