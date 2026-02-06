@@ -1,117 +1,302 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ============================================
+   MODERN DIARY APP - NEW ENTRY FORM
+   Premium Form Design with Floating Labels
+   ============================================ */
 
+/* === CSS VARIABLES === */
 :root {
-  --muted-purple: #61589C;
-  --deep-purple: #463C82;
-  --soft-cream: #eceae1;
-  --warm-beige: #C1BCA5;
-  --text-dark: #2E2E2E;
-  --border-radius: 12px;
+  --accent-purple: #667eea;
+  --accent-violet: #764ba2;
+  --accent-green: #10b981;
+  --accent-red: #ef4444;
+
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-green: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+  --bg-light: #f8fafc;
+  --bg-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 20px rgba(102, 126, 234, 0.3);
+
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.3s ease;
 }
 
+/* ====== MAIN CONTAINER ====== */
 .main {
-  font-family: 'Segoe UI', sans-serif;
-  /* background-color: var(--soft-cream); */
-  padding: 1rem;
-  color: var(--text-dark);
+  font-family: 'Poppins', sans-serif;
+  padding: 2rem;
+  color: var(--text-primary);
   width: 100%;
-  height: 90vh;
+  min-height: calc(100vh - 70px);
 }
 
+.main h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ====== FORM CONTAINER ====== */
 .entry-form {
-  background-color: white;
-  padding: 1rem;
-  border-radius: var(--border-radius);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  height: 79vh;
-
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  max-width: 900px;
 }
 
+/* ====== FORM GROUPS ====== */
 .form-group {
-  display: inline-block;
-  margin-bottom: 1px;
+  /* display: inline-block;
+  margin-bottom: 1rem;
+  margin-right: 1.5rem;
+  vertical-align: top; */
+  margin-bottom: 1rem;
 }
 
+.form-group2 {
+  margin-bottom: 1.5rem;
+}
+
+/* ====== LABELS ====== */
 label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 600;
-  color: var(--deep-purple);
+  font-size: 0.9rem;
+  color: var(--accent-purple);
+  letter-spacing: 0.3px;
 }
 
+/* ====== INPUTS ====== */
 #title,
 #entry-date,
 #moods {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border: 2px solid #ccc;
-  border-radius: var(--border-radius);
-  background: #fdfdfd;
+  /* padding: 0.9rem 1.25rem; */
+  /* Bootstrap handles padding */
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  background: #fafbfc;
   font-size: 1rem;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-#title , #entry-date{
-  text-transform: capitalize;
-  font-weight: bold;
-}
-
-
-select {
-  text-transform: capitalize;
-  font-weight: bold;
-}
-
-textarea {
-  width: 100%;
-  height: 35vh;
-  padding: 0.75rem 1rem;
-  border: 2px solid #ccc;
-  border-radius: var(--border-radius);
-  background: #fdfdfd;
-  font-size: 1rem;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-primary);
+  transition: all var(--transition-medium);
   outline: none;
-  border-color: var(--muted-purple);
-  box-shadow: 0 0 0 4px rgba(97, 88, 156, 0.2);
 }
 
+
+
+#title:focus,
+#entry-date:focus,
+#moods:focus {
+  border-color: var(--accent-purple);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+/* ====== TEXTAREA ====== */
 textarea {
+  width: 100%;
+  min-height: 250px;
+  padding: 1.25rem;
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  background: #fafbfc;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-primary);
+  line-height: 1.7;
   resize: vertical;
+  transition: all var(--transition-medium);
+  outline: none;
 }
 
+textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+textarea:focus {
+  border-color: var(--accent-purple);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+/* ====== DIVIDER ====== */
 hr {
   border: none;
-  border-top: 1px solid #ddd;
-  margin: 2rem 0;
+  border-top: 2px solid #f1f5f9;
+  margin: 1.5rem 0;
 }
 
-.savebtn {
-  background-color: var(--deep-purple);
-  color: white;
-  border: none;
-  padding: 0.8rem 1.6rem;
-  font-size: 1rem;
-  font-weight: bold;
-  border-radius: var(--border-radius);
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-  display: block;
+/* ====== BUTTON GROUP ====== */
+.groupbtn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: fit-content;
+  background: var(--gradient-primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-xl);
   margin-left: auto;
-  margin-top: 20px;
+  margin-top: 1rem;
 }
 
-.savebtn:hover {
-  background-color: var(--muted-purple);
+#statusMsg {
+  color: white;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* ====== MIC BUTTON ====== */
+#micBtn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(5px);
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all var(--transition-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#micBtn:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+#micBtn.listening {
+  background: var(--accent-red);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+  }
+
+  70% {
+    box-shadow: 0 0 0 15px rgba(239, 68, 68, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* ====== SAVE BUTTON ====== */
+#savebtn {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  border: none;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--accent-purple);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all var(--transition-medium);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#savebtn:hover {
+  background: white;
   transform: scale(1.03);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ====== RESULT MESSAGE ====== */
+#resultMsg {
+  margin: 1.5rem 0;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  display: none;
+}
+
+#resultMsg:not(:empty) {
+  display: block;
+}
+
+#resultMsg.alert-success {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--accent-green);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+#resultMsg.alert-danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--accent-red);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* ====== MOOD SELECTOR ENHANCEMENT ====== */
+#moods option {
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+/* ====== RESPONSIVE ====== */
+/* ====== RESPONSIVE (Handled by Bootstrap) ====== */
+@media (max-width: 768px) {
+  .main {
+    padding: 1.5rem 1rem;
+  }
+
+  .main h1 {
+    font-size: 1.5rem;
+  }
+
+  /* .entry-form {
+    padding: 1.5rem;
+  }
+
+  .form-group {
+    display: block;
+    margin-right: 0;
+  }
+
+  #title,
+  #entry-date,
+  #moods {
+    width: 100%;
+  }
+
+  .groupbtn {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 1rem;
+  } */
+
+  #statusMsg {
+    /* order: -1; */
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
 }

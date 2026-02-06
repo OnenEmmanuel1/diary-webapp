@@ -1,56 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>settings</title>
-    <link rel="stylesheet" href="/settings.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - MyDiary</title>
+  <link rel="stylesheet" href="/settings.css">
+  <link rel="stylesheet" href="/fontawesome-free-6.7.2-web/fontawesome-free-6.7.2-web/css/all.min.css" />
+  <link rel="manifest" href="../manifest.json">
 </head>
+
 <body>
-  <div><h2 class="settings-title" style="padding-left: 1rem;">Diary Settings</h2></div>
-<div class="settings-container">
-  
 
-  <!-- Profile Settings -->
-  <section class="settings-section">
-    <h3>Profile</h3>
-    <form action="/settings/updateUser" method="POST" enctype="multipart/form-data">
-      <label for="username">Username</label>
-      <input type="text" name="username" id="username" value="<%= user.username %>" required>
+  <div class="settings-container">
+    <div style="padding-top: 2rem;">
+      <h2 class="settings-title"><i class="fas fa-cog"></i> Diary Settings</h2>
+    </div>
 
-      <label for="email">Email</label>
-      <input type="email" name="email" id="email" value="<%= user.email %>" required>
+    <!-- Profile Settings -->
+    <section class="settings-section">
+      <h3><i class="fas fa-user-circle"></i> Profile</h3>
+      <form action="/settings/updateUser" method="POST" enctype="multipart/form-data">
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" value="<%= user.username %>" required
+          placeholder="Enter your username">
 
-      <label for="profile_pic">Profile Picture</label>
-      <input type="file" name="profile_pic" accept="image/*">
+        <label for="email">Email Address</label>
+        <input type="email" name="email" id="email" value="<%= user.email %>" required placeholder="name@example.com">
 
-      <button type="submit" class="btn-primary">Update Profile</button>
-    </form>
-  </section>
+        <label for="profile_pic">Profile Picture</label>
+        <input type="file" name="profile_pic" id="profile_pic" accept="image/*">
 
-  <!-- Theme Settings -->
-  <section class="settings-section">
-    <h3>Appearance</h3>
-    <form action="/settings/theme" method="POST">
-      <label for="theme-select">Select Theme</label>
-      <select name="theme" id="theme-select">
-        <option value="light" <%= user.theme === 'light' ? 'selected' : '' %>>Light</option>
-        <option value="dark" <%= user.theme === 'dark' ? 'selected' : '' %>>Dark</option>
-        <option value="pastel" <%= user.theme === 'pastel' ? 'selected' : '' %>>Pastel</option>
-      </select>
-      <button type="submit" class="btn-secondary">Apply Theme</button>
-    </form>
-  </section>
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-save"></i> Update Profile
+        </button>
+      </form>
+    </section>
 
-  <!-- Account Actions -->
-  <section class="settings-section danger">
-    <h3>Account</h3>
-    <form action="/settings/delete-account" method="POST" onsubmit="return confirm('Are you sure you want to delete your account? This cannot be undone.')">
-      <button type="submit" class="btn-danger">Delete Account</button>
-    </form>
-  </section>
-</div>
+    <!-- Theme Settings -->
+    <section class="settings-section">
+      <h3><i class="fas fa-palette"></i> Appearance</h3>
+      <form action="/settings/theme" method="POST">
+        <label for="theme-select">Select Theme</label>
+        <select name="theme" id="theme-select">
+          <option value="light" <%=user.theme==='light' ? 'selected' : '' %>>Light Theme ☀️</option>
+          <option value="dark" <%=user.theme==='dark' ? 'selected' : '' %>>Dark Theme 🌙</option>
+          <option value="pastel" <%=user.theme==='pastel' ? 'selected' : '' %>>Pastel Theme 🎨</option>
+        </select>
+        <button type="submit" class="btn-secondary">
+          <i class="fas fa-check"></i> Apply Theme
+        </button>
+      </form>
+    </section>
 
+    <!-- Account Actions -->
+    <section class="settings-section danger">
+      <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+      <form action="/settings/delete-account" method="POST"
+        onsubmit="return confirm('Are you sure you want to delete your account? This cannot be undone.')">
+        <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">
+          Once you delete your account, there is no going back. Please be certain.
+        </p>
+        <button type="submit" class="btn-danger">
+          <i class="fas fa-trash-alt"></i> Delete Account
+        </button>
+      </form>
+    </section>
+  </div>
 
+  <script src="../app.js"></script>
 </body>
+
 </html>

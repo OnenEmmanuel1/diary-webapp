@@ -3,84 +3,130 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - MyDiary</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
   <link rel="stylesheet" href="/dashboard.css" />
   <link rel="stylesheet" href="/fontawesome-free-6.7.2-web/fontawesome-free-6.7.2-web/css/all.min.css" />
+  <link rel="icon" href="../image/main-logo.png">
+  <link rel="manifest" href="../manifest.json">
 </head>
 
 <body class="light-theme">
   <!-- Default light theme -->
 
-  <div id="sidebar">
-
-    <div class="profile">
-      <% if (user) { %>
-      <img src="<%= user.profile_pic %>" alt="Profile Picture" class="profile-img" />
-      <% }else{ %>
-      <img src="/image/main-logo.png" alt="Profile Picture" class="profile-img" />
-      <% } %>
-      <div class="profile-info">
-        <p class="username"><br><b style="font-size: larger;"> <%= user.username%></b></p>
+  <div id="container">
+    <!-- Sidebar -->
+    <nav id="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="fas fa-book"></i> MyDiary</h2>
       </div>
-    </div>
+      <div class="profile">
+        <% if (user) { %>
+          <img src="<%= user.profile_pic %>" alt="Profile Picture" class="profile-img" />
+          <% }else{ %>
+            <img src="/image/main-logo.png" alt="Profile Picture" class="profile-img" />
+            <% } %>
+              <div class="profile-info">
+                <p class="username"><br><b style="font-size: larger;">
+                    <%= user.username%>
+                  </b></p>
+              </div>
+      </div>
 
-    <h2><i class="fas fa-book"></i> MyDiary</h2>
-    <ul>
-      <li>
-        <div><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></div>
-      </li>
-      <li>
-        <div><a href="/entries"><i class="fas fa-pen-nib"></i> My Entries</a></div>
-      </li>
-      <li>
-        <div><a href="/new-entry"><i class="fas fa-plus-circle"></i> New Entry</a></div>
-      </li>
-      <li>
-        <div><a href="/moods"><i class="fas fa-smile-beam"></i> Mood Tracker</a></div>
-      </li>
-      <li>
-        <div><a href="/goals"><i class="fas fa-bullseye"></i> Goals</a></div>
-      </li>
-      <li>
-        <div><a href="/reminders"><i class="fas fa-bell"></i> Reminders</a></div>
-      </li>
-      <li>
-        <div><a href="/settings/updateUser"><i class="fas fa-cog"></i> Settings</a></div>
-      </li>
-    </ul>
-  </div>
+      <ul>
+        <li>
+          <div><a href="/diary/dashboard"><i class="fas fa-home"></i> Dashboard</a></div>
+        </li>
+        <li>
+          <div><a href="/diary/entries"><i class="fas fa-pen-nib"></i> My Entries</a></div>
+        </li>
+        <li>
+          <div><a href="/diary/new-entry"><i class="fas fa-plus-circle"></i> New Entry</a></div>
+        </li>
+        <li>
+          <div><a href="/diary/moods"><i class="fas fa-smile-beam"></i> Mood Tracker</a></div>
+        </li>
+        <li>
+          <div><a href="/diary/goals"><i class="fas fa-bullseye"></i> Goals</a></div>
+        </li>
+        <li>
+          <div><a href="/diary/reminders"><i class="fas fa-bell"></i> Reminders</a></div>
+        </li>
+        <li id="install-btn-container" style="display: none;">
+          <div><a href="#" id="install-btn"><i class="fas fa-download"></i> Install App</a></div>
+        </li>
+        <li class="push-bottom">
+          <div><a href="/diary/settings/updateUser"><i class="fas fa-cog"></i> Settings</a></div>
+        </li>
+      </ul>
+    </nav>
 
-  <div id="main">
-    <div class="top-navbar">
-      <div class="search-container">
-        <i class="fas fa-search search-icon"></i>
-        <form action="/entries/search" method="get">
-          <input type="text" placeholder="Search..." name="q" />
+    <!-- Main Content -->
+    <main id="main">
+      <div class="top-navbar">
+        <div class="toggle-menu" id="toggle-menu">
+          <i class="fas fa-bars"></i>
+        </div>
 
-          <button id="search">Search</button>
-        </form>
+        <div class="search-container">
+          <i class="fas fa-search search-icon"></i>
+          <form action="/diary/entries/search" method="get">
+            <input type="text" placeholder="Search..." name="q" />
+            <button id="search">Search</button>
+          </form>
+        </div>
+
+        <div class="right-nav-items" style="display: flex; align-items: center; gap: 20px;">
+          <i class="fas fa-bell"></i>
+
+          <div class="dropdown">
+            <button class="dropbtn"><i class="fas fa-ellipsis-v"></i></button>
+            <div class="dropdown-content">
+              <a href="/diary/settings"><i class="fas fa-cog"></i> Settings</a>
+              <a href="/auth/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+              <a href="#"><button id="theme-toggle" class="theme-btn"><i class="fas fa-moon"></i> Theme</button></a>
+            </div>
+          </div>
+        </div>
 
       </div>
-      
-        <i style="translate: 23rem 0px;" class="fas fa-bell"></i>
-      
-      <div class="dropdown">
-        <button class="dropbtn"><i class="fas fa-ellipsis-v"></i></button>
-        <div class="dropdown-content">
-          <a href="/settings"><i class="fas fa-cog"></i>   Settings</a>
-          <a href="/logout"><i class="fas fa-sign-out-alt"></i>   Logout</a>
-          <a href="#"><button id="theme-toggle" class="theme-btn"><i class="fas fa-moon"></i>   Theme</button></a>
+      <div id="content">
+        <%- body %>
+      </div>
+
+      <!-- Install App Banner -->
+      <div id="install-banner" class="install-banner" style="display: none;">
+        <div class="banner-content">
+          <div class="banner-icon">
+            <img src="/image/main-logo.png" alt="App Icon">
+          </div>
+          <div class="banner-text">
+            <h3>Install MyDiary</h3>
+            <p>Get the best experience on your device.</p>
+          </div>
+        </div>
+        <div class="banner-actions">
+          <button id="dismiss-banner" class="btn-text">Not Now</button>
+          <button id="install-banner-btn" class="btn-primary-sm">Install</button>
         </div>
       </div>
-
-    </div>
-    <%- body %>
+    </main>
   </div>
 
+  <script src="../app.js"></script>
   <script>
     const toggleBtn = document.getElementById("theme-toggle");
     const body = document.body;
     const icon = toggleBtn.querySelector("i");
+    const container = document.getElementById("container");
 
     // Set initial theme from localStorage
     const savedTheme = localStorage.getItem("theme");
@@ -99,6 +145,10 @@
       icon.classList.toggle("fa-moon", isDark);
       icon.classList.toggle("fa-sun", !isDark);
     });
+
+    // Sidebar toggle for mobile/responsive if needed (basic implementation)
+    // You might want to add CSS for .toggled class in dashboard.css if not present
+    // or rely on default layout.
   </script>
 </body>
 

@@ -228,9 +228,19 @@ function deleteAccount(userid){
   })
 }
 
+function lastlogin(userid,log){
+  return new Promise((resolve, reject) => {
+    db.query(`UPDATE users SET last_login = ? WHARE id = ?`, [log,userid],(err,result)=>{
+      if (err) return reject(err);
+      resolve(result)
+    })
+  })
+}
+
 
 module.exports = {
   getMood,
+  lastlogin,
   updateUser,
   getUserById,
   registerUser,

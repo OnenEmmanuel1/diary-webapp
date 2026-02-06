@@ -2,262 +2,371 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diary/Home</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDiary - Your Private Online Journal</title>
+  <meta name="description"
+    content="Your private online diary and journal. Write, store, and cherish your memories anytime, anywhere.">
 
-    <link rel="stylesheet" href="/homepage.css">
-    <link rel="stylesheet" href="/matthieua-WOW-07a2b50/css/libs/animate.css">
-    <link rel="stylesheet" href="/fontawesome-free-6.7.2-web/fontawesome-free-6.7.2-web/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="/homepage.css">
+  <link rel="stylesheet" href="/matthieua-WOW-07a2b50/css/libs/animate.css">
+  <link rel="stylesheet" href="/fontawesome-free-6.7.2-web/fontawesome-free-6.7.2-web/css/all.min.css">
+  <link rel="icon" href="../image/main-logo.png">
+  <link rel="manifest" href="../manifest.json">
 
 </head>
 
 <body>
-    <nav>
-        <span id="logo"><img src="/image/main-logo.png" alt=""></span>
-        <ul id="nav-list">
-            <li class="nav-link"><a href="#">Support</a></li>
-            <li class="nav-link"><a href="#">About</a></li>
-            <li class="nav-link"><a href="#">Reviews</a></li>
-            <li class="nav-link"><a href="#">Contact</a></li>
-            <li class="nav-link"><button id="nav-logbtn">Log-In</button></li>
-            <li class="nav-link"><button id="signinbtn">Sign-in</button></li>
-        </ul>
-    </nav>
-    <%- include('./partials/login') %>
+  <%- include('./partials/login') %>
     <%- include('./partials/signup') %>
-    
-        <div id="section1">
-            <div id="sec1-text" class="wow slideInLeft" data-wow-duration="2s">
-                <h1>Your Private Online <br> Diary & Journal, <br> Anytime Anywhere.</h3>
-                    <br>
-                    <p>Let help you Write, and Store Memories</p>
 
-                    <div id="sec1-button">
-                        Let Get Started <i class="fas fa-circle-arrow-right"></i>
-                    </div>
-            </div>
-            <div id="sec1-img" class="wow slideInRight" data-wow-duration="2s">
-                <div class="inside-sec-img odd wow bounceInDown" data-wow-duration="5s" id="f1" ></div>
-                <div class="inside-sec-img even wow bounceInUp" data-wow-duration="5s" id="f2"></div>
-                <div class="inside-sec-img odd wow bounceInDown" data-wow-duration="5s" id="f3">
-                </div>
-                
-            </div>
+      <!-- Navbar -->
+      <nav id="navbar">
+        <a href="#" id="logo"><img src="/image/main-logo.png" alt="Logo"></a>
+        <div class="mobile-menu-btn" id="hamburgerBtn">
+          <span></span>
+          <span></span>
+          <span></span>
         </div>
-        <div id="support">
-            <h1>Support</h1>
-            <div class="support">
-                <div class="supporters wow bounceInDown " data-wow-duration="2s">
-                    <i class="fas fa-user-plus"></i>
-                    <h4 style="color: black;">User Friendly</h4>
-                    <p style="color: black;">Easy to go through the App, Easy to Understand</p>
-                </div>
-                <div class="supporters wow bounceInDown " data-wow-duration="3s">
-                    <i class="fab fa-android"></i>
-                    <h4 style="color: black;">Mobile App</h4>
-                    <p style="color: black;;">Available on PLayStore for IOS & Android</p>
-                </div>
-                <div class="supporters wow bounceInDown " data-wow-duration="4s">
-                    <i class="fas fa-globe-africa"></i>
-                    <h4 style="color: black; ">Works Worldwide</h4>
-                    <p style="color: black;">No other Journal gives the best, costomized Online Diary </p>
-                </div>
-                <div class="supporters wow bounceInDown " data-wow-duration="5s" style=":hover{color: white;}">
-                    <i class="fas fa-money-bill-1"></i>
-                    <h4 style="color: black;">Always 100% free</h4>
-                    <p style="color: black;">Welcome to instant free Qualification at its best. Write
-                        without payment or subscription.</p>
-                </div>
-                <div class="supporters wow bounceInDown " data-wow-duration="6s">
-                    <i class="fas fa-database"></i>
-                    <h4 style="color: black;">Secured Database</h4>
-                    <p style="color: black;">Secured Database that is well Encrypt</p>
-                </div>
-            </div>
-        </div>
+        <div class="nav-backdrop" id="navBackdrop"></div>
+        <ul id="nav-list">
+          <li class="nav-link"><a href="#support">Support</a></li>
+          <li class="nav-link"><a href="#about">About</a></li>
+          <li class="nav-link"><a href="#review">Reviews</a></li>
+          <li class="nav-link"><a href="#contact">Contact</a></li>
+          <li class="nav-link"><button id="nav-logbtn">Log-In</button></li>
+          <li class="nav-link"><button id="signinbtn">Sign-in</button></li>
+        </ul>
+      </nav>
 
-        <div id="about">
-            <h1 id="about-text">About</h1>
-            <div id="about-div">
-                <div class="about-text">
-                    <span> <i class="fas fa-book-open"></i></span>
-                    <h4>Learning</h4>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur doloremque perspiciatis
-                        impedit
-                        vel cumque odit nobis similique blanditiis, libero ad perferendis tempore neque enim
-                        repellendus,
-                        minima odit esse saepesit dolor labore obcaecati! Nulla, totam similique alias libero culpa
-                        rerum
-                        consectetur cupiditate ad maiores iste aspernatur recusandae accusamus error nam minima atque
-                        cumque
-                        modi labore beatae dignissimos voluptates. Asperiores id eveniet necessitatibus ex! Eveniet
-                        eaque,
-                        nulla odio asperiores tempora dolorem impedit, nam soluta quaerat autem ad eius.Error tenetur
-                        magni
-                        necessitatibus rerum est, saepe amet excepturi possimus sit. Saepe cupiditate obcaecati non
-                        corrupti!
-                    </p>
-
-                </div>
-                <div class="about-text">
-                    <span> <i class="fas fa-cancel"></i></span>
-                    <h4>Ads Free</h4>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur doloremque perspiciatis
-                        impedit
-                        vel cumque odit nobis similique blanditiis, libero ad perferendis tempore neque enim
-                        repellendus,
-                        minima odit esse saepesit dolor labore obcaecati! Nulla, totam similique alias libero culpa
-                        rerum
-                        consectetur cupiditate ad maiores iste aspernatur recusandae accusamus error nam minima atque
-                        cumque
-                        modi labore beatae dignissimos voluptates. Asperiores id eveniet necessitatibus ex! Eveniet
-                        eaque,
-                        nulla odio asperiores tempora dolorem impedit, nam soluta quaerat autem ad eius.Error tenetur
-                        magni
-                        necessitatibus rerum est, saepe amet excepturi possimus sit. Saepe cupiditate obcaecati non
-                        corrupti!
-                    </p>
-                </div>
+      <!-- Hero Section -->
+      <div id="section1">
+        <div id="sec1-text">
+          <div class="wow slideInLeft" data-wow-duration="2s">
+            <h1>Your Private Online <br> Diary & Journal, <br> Anytime Anywhere.</h1>
+            <p>Let help you Write, and Store Memories</p>
+            <div id="sec1-button">
+              Let Get Started <i class="fas fa-circle-arrow-right"></i>
             </div>
-
+          </div>
         </div>
-        <div id="contact">
-            <h1 id="contact-heading">Contact</h1>
-            <div id="contact-div">
-                <div class="contact-form">
-                    <form>
-                        <p><input type="text" placeholder="Your Name"></p><br>
-                        <p><input type="email" placeholder="Your Email"></p><br>
-                        <p><textarea name="" id="" placeholder="Your Message...."></textarea></p><br>
-                        <button id="sendbtn">Send</button>
-                    </form>
-                </div>
-                <div class="contact-form">
-                    <div class="contact-icons"> <i class="fas fa-envelope"></i></div>
-                    <p>support@mydiary.com</p> <br>
-                    <div class="contact-icons"> <i class="fas fa-globe"></i></div>
-                    <p>www.mydiary.com</p> <br>
-                    <div class="contact-icons"> <i class="fas fa-question"></i></div>
-                    <p>F.A.Q</p>
-                </div>
-            </div>
+        <div id="sec1-img">
+          <div class="wow slideInRight" data-wow-duration="2s">
+            <img src="/image/hero_illustration_diary.png" alt="Diary App Interface" id="hero-main-img">
+          </div>
         </div>
-        <div id="review">
-            <h1 id="review-text">Reviews</h1>
-            <div id="review-div">
-                <div class="review-content wow bounceInUp" data-wow-duration="3s">
-                    <div class="profile">
-                        <div class="profile-img"></div>
-                        <h4>John Doe</h4>
-                    </div>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam repellendus incidunt aspernatur
-                        temporibus et voluptas quis ex distinctio ea! Reiciendis suscipit quam laudantium. Quas
-                        explicabo
-                        numquam error, quibusdam corporis libero fugit nesciunt iste laborum sunt necessitatibus dicta
-                        voluptates omnis nemo.</p>
-                </div>
-                <div class="review-content wow bounceInUp" data-wow-duration="2s" class="even">
-                    <div class="profile">
-                        <div class="profile-img"></div>
-                        <h4>Jane Rock</h4>
-                    </div>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam repellendus incidunt aspernatur
-                        temporibus et voluptas quis ex distinctio ea! Reiciendis suscipit quam laudantium. Quas
-                        explicabo
-                        numquam error, quibusdam corporis libero fugit nesciunt iste laborum sunt necessitatibus dicta
-                        voluptates omnis nemo. </p>
-                </div>
-                <div class="review-content wow bounceInUp" data-wow-duration="3s">
-                    <div class="profile">
-                        <div class="profile-img"></div>
-                        <h4>Mikel Smith</h4>
-                    </div>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam repellendus incidunt aspernatur
-                        temporibus et voluptas quis ex distinctio ea! Reiciendis suscipit quam laudantium. Quas
-                        explicabo
-                        numquam error, quibusdam corporis libero fugit nesciunt iste laborum sunt necessitatibus dicta
-                        voluptates omnis nemo.</p>
-                </div>
-                <div class="review-content wow bounceInUp" data-wow-duration="4s" class="even">
-                    <div class="profile">
-                        <div class="profile-img"></div>
-                        <h4>Mary Doe</h4>
-                    </div>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam repellendus incidunt aspernatur
-                        temporibus et voluptas quis ex distinctio ea! Reiciendis suscipit quam laudantium. Quas
-                        explicabo
-                        numquam error, quibusdam corporis libero fugit nesciunt iste laborum sunt necessitatibus dicta
-                        voluptates omnis nemo.
-                    </p>
-                </div>
-            </div>
-        </div>
-        <footer>
-            <div>
-                <div id="footer-logo"> <img src="/image/main-logo.png" alt=""></div>
-                <ul id="footer-social">
-                    <li>
-                        <div class="social"><i class="fab fa-facebook-f"></i></div>
-                    </li>
-                    <li>
-                        <div class="social"><i class="fab fa-x-twitter"></i></div>
-                    </li>
-                    <li>
-                        <div class="social"><i class="fab fa-github"></i></div>
-                    </li>
-                    <li>
-                        <div class="social"><i class="fab fa-linkedin-in"></i></div>
-                    </li>
-                    <li>
-                        <div class="social"><i class="fab fa-google-plus-g"></i></div>
-                    </li>
-                </ul>
-                <ul id="footer-list">
-                    <li class="footer-link"><a href="#">Support</a> <span>|</span></li>
-                    <li class="footer-link"><a href="#">About</a> <span>|</span></li>
-                    <li class="footer-link"><a href="#">Reviews</a> <span>|</span></li>
-                    <li class="footer-link"><a href="#">Contact</a><span></span></li>
-                </ul>
-                <p style="color: #441980; text-align: center; margin-top: 5px;">Copyright <i
-                        class="far fa-copyright"></i>
-                    2025 || www.deardiary.com</p>
-            </div>
-        </footer>
-        <script src="/matthieua-WOW-07a2b50/dist/wow.min.js"></script>
-        <script>
-            new WOW().init()
-            const loginbtn = document.getElementById('nav-logbtn')
-            const signupbtn = document.getElementById('signinbtn')
-            const login = document.getElementById('closebtn')
-            const signup = document.getElementById('sclosebtn')
-            const logdiv = document.getElementById('login_body')
-            const signupdiv = document.getElementById('signup_body')
-            loginbtn.addEventListener("click", () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                logdiv.style.display = 'block';
-                logdiv.style.zIndex = 2;
-                document.body.classList.add('noscroll');
-            })
-            login.addEventListener('click',()=>{
-                logdiv.style.display = 'none';
-                document.body.classList.remove('noscroll');
-            })
-            signup.addEventListener('click',()=>{
-                signupdiv.style.display = 'none'
-                document.body.classList.remove('noscroll');
-            })
-            signupbtn.addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                signupdiv.style.display = 'block'
-                signupdiv.style.zIndex = 2
-                document.body.classList.add('noscroll')
-            })
+      </div>
 
-        </script>
+      <!-- Support Section -->
+      <div id="support">
+        <div id="support-header">
+          <h1>Why Choose <span>MyDiary</span>?</h1>
+          <p id="support-subtitle">Experience the best online diary with features designed to make your journaling
+            journey seamless and secure.</p>
+        </div>
+        <div class="support">
+          <div class="supporters wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0s">
+            <div class="supporter-icon">
+              <i class="fas fa-user-plus"></i>
+            </div>
+            <h4>User Friendly</h4>
+            <p>Intuitive interface that's easy to navigate. Start writing your thoughts in seconds.</p>
+          </div>
+
+          <div class="supporters wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.1s">
+            <div class="supporter-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h4>PWA App</h4>
+            <p>Available on iOS & Android. Take your diary everywhere you go.</p>
+          </div>
+
+          <div class="supporters wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s">
+            <div class="supporter-icon">
+              <i class="fas fa-globe-americas"></i>
+            </div>
+            <h4>Works Worldwide</h4>
+            <p>Access your diary from anywhere in the world, anytime you want.</p>
+          </div>
+
+          <div class="supporters wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.3s">
+            <div class="supporter-icon">
+              <i class="fas fa-gift"></i>
+            </div>
+            <h4>Always 100% Free</h4>
+            <p>No hidden costs or subscriptions. Write freely without payment.</p>
+          </div>
+
+          <div class="supporters wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.4s">
+            <div class="supporter-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4>Secured & Private</h4>
+            <p>Your entries are encrypted and protected. Your privacy is our priority.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Section -->
+      <div id="about">
+        <h1 id="about-text">About</h1>
+        <div id="about-div">
+          <div class="about-text">
+            <span> <i class="fas fa-book-open"></i></span>
+            <h4>Learning</h4>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur doloremque perspiciatis impedit
+              vel cumque odit nobis similique blanditiis, libero ad perferendis tempore neque enim repellendus,
+              minima odit esse saepesit dolor labore obcaecati!
+            </p>
+          </div>
+
+          <div class="about-text">
+            <span> <i class="fas fa-cancel"></i></span>
+            <h4>Ads Free</h4>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur doloremque perspiciatis impedit
+              vel cumque odit nobis similique blanditiis, libero ad perferendis tempore neque enim repellendus,
+              minima odit esse saepesit dolor labore obcaecati!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Section -->
+      <div id="contact">
+        <div id="contact-header">
+          <h1 id="contact-heading">Get In <span>Touch</span></h1>
+          <p id="contact-subtitle">Have a question or feedback? We'd love to hear from you.</p>
+        </div>
+        <div id="contact-div">
+          <!-- Contact Form -->
+          <div class="contact-form-wrapper wow fadeInLeft" data-wow-duration="0.8s">
+            <h3>Send us a message</h3>
+            <div class="contact-form">
+              <form>
+
+                <input type="text" placeholder="Your Name" required>
+
+
+                <input type="email" placeholder="Your Email" required>
+
+
+                <textarea placeholder="Your Message..." rows="5"></textarea>
+
+                <button id="sendbtn" type="submit">Send Message <i class="fas fa-paper-plane"></i></button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="contact-info-wrapper wow fadeInRight" data-wow-duration="0.8s">
+            <div class="contact-info-card">
+              <div class="contact-icons"><i class="fas fa-envelope"></i></div>
+              <div class="contact-info-text">
+                <h4>Email Us</h4>
+                <p>support@mydiary.com</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-icons"><i class="fas fa-globe"></i></div>
+              <div class="contact-info-text">
+                <h4>Website</h4>
+                <p>www.mydiary.com</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-icons"><i class="fas fa-headset"></i></div>
+              <div class="contact-info-text">
+                <h4>24/7 Support</h4>
+                <p>We're here to help anytime</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-icons"><i class="fas fa-question-circle"></i></div>
+              <div class="contact-info-text">
+                <h4>F.A.Q</h4>
+                <p>Find answers to common questions</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews Section -->
+      <div id="review">
+        <h1 id="review-text">Reviews</h1>
+        <div id="review-div">
+          <div class="review-content wow bounceInUp" data-wow-duration="3s">
+            <div class="profile">
+              <div class="profile-img"></div>
+              <h4>John Doe</h4>
+            </div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam repellendus incidunt aspernatur
+              temporibus et voluptas quis ex distinctio ea!</p>
+          </div>
+
+          <div class="review-content wow bounceInUp" data-wow-duration="2s">
+            <div class="profile">
+              <div class="profile-img"></div>
+              <h4>Jane Rock</h4>
+            </div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam repellendus incidunt aspernatur
+              temporibus et voluptas quis ex distinctio ea!</p>
+          </div>
+
+          <div class="review-content wow bounceInUp" data-wow-duration="3s">
+            <div class="profile">
+              <div class="profile-img"></div>
+              <h4>Mikel Smith</h4>
+            </div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam repellendus incidunt aspernatur
+              temporibus et voluptas quis ex distinctio ea!</p>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="container-footer">
+          <div id="footer-logo"> <img src="/image/main-logo.png" alt="" style="width: 50px;"></div>
+          <ul id="footer-social">
+            <li>
+              <div class="social"><i class="fab fa-facebook-f"></i></div>
+            </li>
+            <li>
+              <div class="social"><i class="fab fa-x-twitter"></i></div>
+            </li>
+            <li>
+              <div class="social"><i class="fab fa-github"></i></div>
+            </li>
+            <li>
+              <div class="social"><i class="fab fa-linkedin-in"></i></div>
+            </li>
+            <li>
+              <div class="social"><i class="fab fa-google-plus-g"></i></div>
+            </li>
+          </ul>
+          <ul id="footer-list">
+            <li class="footer-link"><a href="#support">Support</a> <span>|</span></li>
+            <li class="footer-link"><a href="#about">About</a> <span>|</span></li>
+            <li class="footer-link"><a href="#review">Reviews</a> <span>|</span></li>
+            <li class="footer-link"><a href="#contact">Contact</a></li>
+          </ul>
+          <p style="color: #441980; text-align: center; margin-top: 5px;">Copyright <i class="far fa-copyright"></i>
+            2025 || www.deardiary.com</p>
+        </div>
+      </footer>
+
+      <script src="../app.js"></script>
+      <script src="/matthieua-WOW-07a2b50/dist/wow.min.js"></script>
+
+      <script>
+        new WOW().init()
+
+        // Modal Elements
+        const loginbtn = document.getElementById('nav-logbtn')
+        const signupbtn = document.getElementById('signinbtn')
+        const login = document.getElementById('closebtn')
+        const signup = document.getElementById('sclosebtn')
+        const logdiv = document.getElementById('login_body')
+        const signupdiv = document.getElementById('signup_body')
+
+        // Mobile Menu Elements
+        const hamburgerBtn = document.getElementById('hamburgerBtn')
+        const navList = document.getElementById('nav-list')
+        const navBackdrop = document.getElementById('navBackdrop')
+
+        // Function to close mobile menu
+        function closeMobileMenu() {
+          if (hamburgerBtn) hamburgerBtn.classList.remove('active')
+          if (navList) navList.classList.remove('mobile-open')
+          if (navBackdrop) navBackdrop.classList.remove('active')
+        }
+
+        if (hamburgerBtn) {
+          // Hamburger Menu Toggle
+          hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active')
+            navList.classList.toggle('mobile-open')
+            navBackdrop.classList.toggle('active')
+          })
+        }
+
+        if (navBackdrop) {
+          // Close menu when clicking backdrop
+          navBackdrop.addEventListener('click', closeMobileMenu)
+        }
+
+        if (navList) {
+          // Close menu when clicking a nav link
+          navList.querySelectorAll('.nav-link a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu)
+          })
+        }
+
+        // Login Modal
+        loginbtn.addEventListener("click", () => {
+          closeMobileMenu()
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+          logdiv.classList.add('active');
+          document.body.classList.add('noscroll');
+        })
+
+        login.addEventListener('click', () => {
+          logdiv.classList.remove('active');
+          document.body.classList.remove('noscroll');
+        })
+
+        // Signup Modal
+        signupbtn.addEventListener('click', () => {
+          closeMobileMenu()
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+          signupdiv.classList.add('active')
+          document.body.classList.add('noscroll')
+        })
+
+        signup.addEventListener('click', () => {
+          signupdiv.classList.remove('active')
+          document.body.classList.remove('noscroll');
+        })
+
+        // Close modals when clicking outside
+        logdiv.addEventListener('click', (e) => {
+          if (e.target === logdiv) {
+            logdiv.classList.remove('active');
+            document.body.classList.remove('noscroll');
+          }
+        })
+
+        signupdiv.addEventListener('click', (e) => {
+          if (e.target === signupdiv) {
+            signupdiv.classList.remove('active')
+            document.body.classList.remove('noscroll');
+          }
+        })
+
+        // Close modals with Escape key
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            logdiv.classList.remove('active');
+            signupdiv.classList.remove('active');
+            document.body.classList.remove('noscroll');
+          }
+        })
+      </script>
 </body>
 
 </html>

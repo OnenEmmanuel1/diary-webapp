@@ -1,83 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
   <link rel="stylesheet" href="/diarypage.css">
+  <link rel="manifest" href="../manifest.json">
 </head>
+
 <body>
-<div class="dashboard-container">
-  <!-- Welcome -->
-  <div class="welcome">
-    <h2>Welcome, <%= user.username %></h2>
-    <p>Here's a snapshot of your journaling activity.</p>
-  </div>
+  <div class="dashboard-container">
+    <!-- Welcome -->
+    <div class="welcome">
+      <h2>Welcome, <%= user.username %>
+      </h2>
+      <p>Here's a snapshot of your journaling activity.</p>
+    </div>
 
-  <!-- Stats -->
-  <div class="stats-grid">
-    <div class="stat-card">
-      <h3><%= entry %></h3>
-      <p>Total Entries</p>
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>
+          <%= entry %>
+        </h3>
+        <p>Total Entries</p>
+      </div>
+      <div class="stat-card">
+        <h3>
+          <%= user.favoriteCount %>
+        </h3>
+        <p>Favourites</p>
+      </div>
+      <div class="stat-card">
+        <h3>
+          <%= mood %>
+        </h3>
+        <p>Recent Mood</p>
+      </div>
     </div>
-    <div class="stat-card">
-      <h3><%= user.favoriteCount %></h3>
-      <p>Favourites</p>
-    </div>
-    <div class="stat-card">
-      <h3><%= mood %></h3>
-      <p>Recent Mood</p>
-    </div>
-  </div>
 
-  <!-- Charts -->
-  <div class="charts">
-    <div class="chart-box">
-      <h3>Mood Trend</h3>
-      <canvas id="moodChart"></canvas>
+    <!-- Charts -->
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Mood Trend</h3>
+        <canvas id="moodChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Writing Frequency</h3>
+        <canvas id="entryChart"></canvas>
+      </div>
     </div>
-    <div class="chart-box">
-      <h3>Writing Frequency</h3>
-      <canvas id="entryChart"></canvas>
+
+    <!-- Journal Prompts -->
+    <div class="prompts">
+      <h3>Daily Journal Prompt</h3>
+      <blockquote>
+        "<%= prompt || 'What are three things you’re grateful for today?' %>"
+      </blockquote>
     </div>
-  </div>
 
-  <!-- Journal Prompts -->
-  <div class="prompts">
-    <h3>Daily Journal Prompt</h3>
-    <blockquote>
-      "<%= prompt || 'What are three things you’re grateful for today?' %>"
-    </blockquote>
-  </div>
+    <!-- Recent Entries -->
 
-  <!-- Recent Entries -->
-  
-</div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-  const entryChart = new Chart(document.getElementById('entryChart'), {
-    type: 'bar',
-    data: {
-      labels: <%- JSON.stringify(entryChartData.labels) %>,
-      datasets: [{
-        label: 'Entries per Day',
-        data: <%- JSON.stringify(entryChartData.values) %>,
-        backgroundColor: '#10b981'
-      }]
-    },
-    options: {
-      responsive: true,
-      scales: {
-        y: {
-          beginAtZero: true,
-          ticks: {
-            stepSize: 1
+  </div>
+  <script src="../app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const entryChart = new Chart(document.getElementById('entryChart'), {
+      type: 'bar',
+      data: {
+        labels: <% - JSON.stringify(entryChartData.labels) %>,
+        datasets: [{
+          label: 'Entries per Day',
+          data: <% - JSON.stringify(entryChartData.values) %>,
+          backgroundColor: '#10b981'
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              stepSize: 1
+            }
           }
         }
       }
-    }
-  });
-</script>
+    });
+  </script>
 
 </body>
+
 </html>

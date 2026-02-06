@@ -1,0 +1,453 @@
+/* ============================================
+   MODERN DIARY APP - AUTH MODALS (Login/Signup)
+   Glassmorphism Design with Smooth Animations
+   ============================================ */
+
+/* === CSS VARIABLES === */
+:root {
+    --accent-purple: #667eea;
+    --accent-violet: #764ba2;
+    --accent-orange: #f59e0b;
+    --accent-green: #10b981;
+    --accent-red: #ef4444;
+    --accent-google: #ea4335;
+    --accent-facebook: #1877f2;
+
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-orange: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+
+    --bg-light: #f8fafc;
+    --bg-card: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+
+    --glass-bg: rgba(0, 0, 0, 0.6);
+    --glass-card: rgba(255, 255, 255, 0.95);
+
+    --shadow-lg: 0 25px 50px rgba(0, 0, 0, 0.25);
+
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 30px;
+
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+}
+
+/* ====== MODAL OVERLAY ====== */
+#login_body,
+#signup_body {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.25) 50%, rgba(240, 147, 251, 0.15) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: none;
+    z-index: 1000;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+#login_body.active,
+#signup_body.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ====== LOGIN CONTAINER ====== */
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    background: var(--glass-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 2.5rem;
+    animation: slideUp 0.5s ease forwards;
+    position: relative;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ====== SIGNUP CONTAINER ====== */
+.signup-container {
+    width: 100%;
+    max-width: 700px;
+    background: var(--glass-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 2.5rem;
+    display: flex;
+    gap: 2rem;
+    animation: slideUp 0.5s ease forwards;
+    margin: 0 auto;
+}
+
+#signup-first,
+#signup-second {
+    flex: 1;
+    padding: 0;
+}
+
+/* ====== FORM BOX ====== */
+.login-form-box,
+.signup-form-box {
+    position: relative;
+}
+
+.login-form-box h2,
+.signup-form-box h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ====== LABELS ====== */
+.login-label,
+.signup-label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ====== INPUTS ====== */
+.login-input,
+.signup-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-primary);
+    background: #fafbfc;
+    outline: none;
+    transition: all var(--transition-medium);
+}
+
+.login-input::placeholder,
+.signup-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.login-input:focus,
+.signup-input:focus {
+    border-color: var(--accent-purple);
+    background: var(--bg-card);
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+/* ====== FORGOT PASSWORD ====== */
+.login-forgot {
+    display: block;
+    text-align: right;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--accent-purple);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+.login-forgot:hover {
+    color: var(--accent-violet);
+    text-decoration: underline;
+}
+
+/* ====== MAIN BUTTON ====== */
+.login-main-btn,
+.signup-main-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--gradient-primary);
+    border: none;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: all var(--transition-medium);
+}
+
+.login-main-btn:hover,
+.signup-main-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+/* ====== DIVIDER ====== */
+.login-divider,
+.signup-divider {
+    text-align: center;
+    margin: 1.5rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    position: relative;
+}
+
+.login-divider::before,
+.login-divider::after,
+.signup-divider::before,
+.signup-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30%;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.login-divider::before,
+.signup-divider::before {
+    left: 0;
+}
+
+.login-divider::after,
+.signup-divider::after {
+    right: 0;
+}
+
+/* ====== SOCIAL BUTTONS ====== */
+.login-social-buttons,
+.signup-social-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.signup-social-buttons {
+    margin-top: 0;
+}
+
+.login-social-buttons a,
+.signup-social-buttons a {
+    text-decoration: none;
+}
+
+.login-social-buttons button,
+.signup-social-buttons button {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all var(--transition-medium);
+}
+
+.login-google-btn,
+.signup-google-btn {
+    background: var(--accent-google);
+    color: white;
+}
+
+.login-google-btn:hover,
+.signup-google-btn:hover {
+    background: #d33426;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(234, 67, 53, 0.3);
+}
+
+.login-facebook-btn,
+.signup-facebook-btn {
+    background: var(--accent-facebook);
+    color: white;
+}
+
+.login-facebook-btn:hover,
+.signup-facebook-btn:hover {
+    background: #166fe5;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(24, 119, 242, 0.3);
+}
+
+/* ====== BOTTOM TEXT ====== */
+.login-bottom-text,
+.signup-bottom-text {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 1.5rem;
+}
+
+.login-bottom-text a,
+.signup-bottom-text a {
+    color: var(--accent-purple);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--transition-fast);
+}
+
+.login-bottom-text a:hover,
+.signup-bottom-text a:hover {
+    color: var(--accent-violet);
+    text-decoration: underline;
+}
+
+/* ====== CLOSE BUTTON ====== */
+.login-close-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-weight: 400;
+    border-radius: 50%;
+    transition: all var(--transition-medium);
+}
+
+.login-close-btn:hover {
+    color: var(--accent-red);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.signup-close-btn {
+    margin-top: 1.5rem;
+    display: block;
+    text-align: center;
+}
+
+#signup-close-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--accent-red);
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all var(--transition-medium);
+}
+
+#signup-close-btn:hover {
+    background: var(--accent-red);
+    color: white;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+    .signup-container {
+        flex-direction: column;
+        max-width: 400px;
+        gap: 1rem;
+    }
+
+    #signup-first,
+    #signup-second {
+        width: 100%;
+    }
+
+    .login-container,
+    .signup-container {
+        padding: 2rem;
+        margin: 1rem;
+        max-width: 95%;
+    }
+
+    .login-form-box h2,
+    .signup-form-box h2 {
+        font-size: 1.5rem;
+    }
+
+    .login-input,
+    .signup-input {
+        height: 44px;
+        font-size: 0.95rem;
+    }
+
+    .login-main-btn,
+    .signup-main-btn {
+        padding: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #login_body,
+    #signup_body {
+        padding: 1rem;
+    }
+
+    .login-container,
+    .signup-container {
+        padding: 1.5rem;
+        margin: 0.5rem;
+        border-radius: var(--radius-md);
+    }
+}
+
+/* ====== ALERTS (FLASH MESSAGES) ====== */
+.alert {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: slideUp 0.3s ease forwards;
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--accent-green);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--accent-red);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
